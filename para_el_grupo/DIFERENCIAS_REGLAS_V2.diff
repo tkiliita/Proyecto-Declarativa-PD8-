@@ -1,0 +1,25 @@
+--- reglas.pl (V1)
++++ reglas.pl (V2)
+@@ -48,6 +48,12 @@
+     once(columna_dataset(D, _)),
+     \+ columna_dataset(D, C).
+ 
++% V2: una arista de agrupacion simple requiere una dependencia funcional.
++% Solo se señala un error si la auditoría del Excel REFUTÓ esa dependencia.
++contradiccion(D, jerarquia_no_funcional(H, P)) :-
++    desc(D, pertenece_a(H, P)),
++    dependencia_refutada(D, H, P).
++
+ contradicciones(D, Lista) :-
+     findall(X, contradiccion(D, X), L0),       % segundo orden
+     sort(L0, Lista).
+@@ -66,6 +72,9 @@
+ explicar(columna_desconocida(C), T) :-
+     format(atom(T), 'La columna ~w no existe en el esquema observado del Excel. Usa solo las columnas originales.', [C]).
+ 
++explicar(jerarquia_no_funcional(H, P), T) :-
++    format(atom(T), 'En el Excel, ~w no determina un unico valor de ~w. La dependencia funcional fue refutada: elimina esta arista de agrupacion entre columnas simples. No inventes columnas nuevas; usa solo las existentes.', [H,P]).
++
+ % Recursion sobre listas.
+ explicar_todas([], []).
+ explicar_todas([C|Cs], [T|Ts]) :-

@@ -1,0 +1,42 @@
+{
+  "agregados": [
+    "pertenece_a(dia,mes)",
+    "pertenece_a(dpa_canton,dpa_provin)",
+    "pertenece_a(dpa_parroq,dpa_canton)",
+    "pertenece_a(mes,anio)",
+    "rol(anio,dimension)",
+    "rol(anio_report,dimension)",
+    "rol(area_ha,medida)",
+    "rol(descrip_1,atributo)",
+    "rol(dia,dimension)",
+    "rol(dpa_canton,dimension)",
+    "rol(dpa_descan,atributo)",
+    "rol(dpa_despar,atributo)",
+    "rol(dpa_despro,atributo)",
+    "rol(dpa_parroq,dimension)",
+    "rol(dpa_provin,dimension)",
+    "rol(mes,dimension)"
+  ],
+  "contradicciones": [],
+  "explicaciones": [],
+  "hechos": [
+    "hecho(dataset_ec,pertenece_a(dia,mes)).",
+    "hecho(dataset_ec,pertenece_a(dpa_canton,dpa_provin)).",
+    "hecho(dataset_ec,pertenece_a(dpa_parroq,dpa_canton)).",
+    "hecho(dataset_ec,pertenece_a(mes,anio)).",
+    "hecho(dataset_ec,rol(anio,dimension)).",
+    "hecho(dataset_ec,rol(anio_report,dimension)).",
+    "hecho(dataset_ec,rol(area_ha,medida)).",
+    "hecho(dataset_ec,rol(descrip_1,atributo)).",
+    "hecho(dataset_ec,rol(dia,dimension)).",
+    "hecho(dataset_ec,rol(dpa_canton,dimension)).",
+    "hecho(dataset_ec,rol(dpa_descan,atributo)).",
+    "hecho(dataset_ec,rol(dpa_despar,atributo)).",
+    "hecho(dataset_ec,rol(dpa_despro,atributo)).",
+    "hecho(dataset_ec,rol(dpa_parroq,dimension)).",
+    "hecho(dataset_ec,rol(dpa_provin,dimension)).",
+    "hecho(dataset_ec,rol(mes,dimension))."
+  ],
+  "retirados": [],
+  "ronda": 0
+}

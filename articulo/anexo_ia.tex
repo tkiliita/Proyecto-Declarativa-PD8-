@@ -1,0 +1,245 @@
+\clearpage
+\section*{Anexo: declaración de uso de inteligencia artificial}
+\raggedright
+Este anexo documenta los usos conocidos de IA, separados por herramienta y
+según los cinco elementos requeridos por la rúbrica: herramienta, prompt
+exacto, salida, modificación propia y verificación. Las transcripciones
+aportadas por el grupo se conservan en los archivos de evidencia. No se
+presentan como originales los mensajes que solo se han recuperado de
+archivos o reconstruido a partir del código. Los autores deben confirmar
+que la declaración cubre todas las intervenciones antes de entregarla.
+
+\subsection*{A. Gemini: orientación para seleccionar el dataset}
+\noindent\textbf{1. Herramienta utilizada.} Gemini (Google). Versión
+específica no confirmada. Conversación comunicada por Ariel Serrano mediante
+mensajes del 3 de diciembre de 2026.
+
+\noindent\textbf{2. Prompt exacto enviado.} Transcripción literal
+aportada por Ariel Serrano:
+
+\begin{quote}\small\raggedright
+\noindent Hola, tengo que realizar un proyecto en base a un dataset real, pero no se cual escoger, ni de donde sacarlo. El objetivo de mi proyecto es 'Medir cuánto mejora la descripción de un dataset cuando reglas en Prolog le señalan a la IA sus contradicciones y le piden corregirlas.' y un ejemplo es: 'La IA dice que provincia pertenece a cantón y también que cantón pertenece a provincia. La regla detecta el círculo, se lo explica a la IA y esta corrige.' Necesito que los datos sean en español y de libre acceso, de dónde puedo sacar el dataset y como buscar el adecuado para el proyecto?\par
+\end{quote}
+
+\noindent\textbf{3. Salida obtenida.} Respuesta compartida por Ariel,
+con los mismos textos y con sus encabezados y destacados adaptados a la
+maquetación del documento:
+
+\begin{quote}\small\raggedright
+\noindent Para medir cómo reglas en Prolog corrigen contradicciones en las descripciones generadas por una IA, necesitas un dataset real en español que tenga \textbf{relaciones jerárquicas, categorías anidadas, dependencias o atributos cruzados} (donde una IA pueda inventar o invertir relaciones fácilmente, como jerarquías territoriales, catálogos de instituciones/programas, presupuestos o inventarios).\par
+\smallskip
+\medskip\noindent\textbf{1. Dónde sacar datasets abiertos y en español}\par
+\smallskip
+\noindent \textbf{Datos Abiertos del Ecuador:} Ideal por su contexto local, idioma español y estructura administrativa (provincias, cantones, parroquias, instituciones públicas, salud, educación, ambiente). Busca conjuntos en CSV o JSON con catálogos o registros territoriales/institucionales.\par
+\noindent \textbf{INEC (Instituto Nacional de Estadística y Censos de Ecuador):} Excelente para tablas con códigos territoriales (DPA), categorías demográficas, educativas o económicas donde se repiten jerarquías y clasificaciones oficiales.\par
+\noindent \textbf{datos.gob.es (Portal de Datos Abiertos de España):} Amplio catálogo en español con archivos CSV/JSON/XML sobre administraciones, transporte, cultura, medio ambiente y sectores públicos.\par
+\noindent \textbf{Kaggle:} Filtra por idioma o país/región y formatos tabulares (CSV/JSON). Conviene revisar que la licencia sea abierta (CC0, CC BY, ODC-BY) y que los campos estén en español.\par
+\noindent \textbf{GitHub (repositorios de datos abiertos):} Útil para datasets limpios en CSV o JSON (por ejemplo, división político-administrativa, catálogos de centros educativos o establecimientos), verificando siempre la fuente original y su licencia.\par
+\smallskip
+\smallskip
+\medskip\noindent\textbf{2. Cómo buscar el dataset adecuado para tu experimento en Prolog + IA}\par
+\smallskip
+\noindent El dataset ideal no es necesariamente enorme, sino \textbf{rico en relaciones entre columnas o entidades} para que la IA genere descripciones con posibles inconsistencias y Prolog pueda auditarlas:\par
+\smallskip
+\noindent \textbf{Busca relaciones asimétricas o jerárquicas:}\par
+\noindent Elige tablas con pares de columnas como provincia -$>$ cantón -$>$ parroquia, categoría padre -$>$ subcategoría, dependencia -$>$ entidad o rol -$>$ permiso. Son perfectas para detectar ciclos (A dentro de B y B dentro de A), duplicidades o inversiones de nivel.\par
+\noindent \textbf{Asegúrate de tener un "suelo de verdad" (ground truth) o reglas de dominio claras:}\par
+\noindent Si el dataset tiene códigos oficiales o una estructura clara, podrás verificar objetivamente si la corrección de la IA realmente se acerca a la realidad y no solo "suena coherente".\par
+\noindent \textbf{Revisa el tamaño y la limpieza previa:}\par
+\noindent Un archivo CSV de unas pocas decenas o cientos de filas (o un extracto bien documentado) suele ser más práctico para iterar rápido, generar descripciones con la IA, evaluar antes/después y medir mejoras sin perderte en ruido de formato.\par
+\noindent \textbf{Verifica la licencia y el idioma:}\par
+\noindent Confirma que todos los encabezados, valores categóricos y textos relevantes estén en español y permitan uso académico sin restricciones.\par
+\smallskip
+\smallskip
+\medskip\noindent\textbf{3. Criterios rápidos para evaluar si el dataset sirve}\par
+\smallskip
+\noindent \textbf{¿Tiene al menos 3--5 columnas relacionadas entre sí?} (Por ejemplo: ubicación, tipo/categoría, institución, estado o valor).\par
+\noindent \textbf{¿Provoca ambigüedad al describirlo?} Si al pedirle a la IA que resuma qué representa cada columna o cómo se relacionan puede mezclar niveles o asumir direcciones incorrectas, es un buen candidato.\par
+\noindent \textbf{¿Es fácil traducir sus hechos a predicados en Prolog?} Por ejemplo, hechos como pertenece\_a(canton, provincia) o nivel\_jerarquico(provincia, 1) permiten escribir reglas limpias para detectar ciclos, contradicciones de cardinalidad o inconsistencias de tipo.\par
+\end{quote}
+
+\noindent\textbf{4. Modificación propia realizada.} El grupo no adoptó
+automáticamente todas las fuentes recomendadas. Decidió buscar en el portal
+Datos Abiertos Ecuador y utilizó palabras clave como
+\textit{divisiones politicas}. Seleccionó el conjunto de datos de superficie de
+cobertura vegetal afectada por incendios forestales, que corresponde a la
+referencia del dataset del artículo. La intervención propia consistió en
+acotar las sugerencias de Gemini, realizar la búsqueda y elegir el recurso
+concreto; no se presenta la recomendación como una modificación de código.
+
+\noindent\textbf{5. Cómo se verificó el resultado.} Se utilizó el Excel
+del recurso identificado por los integrantes en el portal oficial
+\cite{maate}. El proyecto verificó sus 75.376 registros y 12 columnas,
+incluidas las divisiones político-administrativas. El archivo
+\path{resultados/jerarquia_verificada.csv} muestra que 367 códigos de
+parroquia determinan un cantón, y 131 códigos de cantón determinan una
+provincia, sin claves conflictivas en ambos casos. Esto sustenta la
+adecuación del dataset para el problema planteado, sin afirmar que todas
+las recomendaciones de Gemini hayan sido validadas.
+
+\subsection*{B. Claude: generación y corrección experimental}
+\noindent\textbf{1. Herramienta utilizada.} Claude (Anthropic), Sonnet
+5.5, configuración Medium, según la identificación comunicada por el
+grupo. Se utilizó como modelo experimental el 3 de diciembre de 2026.
+
+\noindent\textbf{2. Prompt enviado.} La ronda 0 se basa en el archivo
+\path{datos/entradas/prompt_dataset_ec.txt}. Se reproduce íntegramente
+su contenido disponible en el paquete de reproducción; no se dispone
+del historial original de Claude que permita confirmar que se pegó
+exactamente sin cambios:
+
+\begin{quote}\small\raggedright
+\noindent Describe el siguiente dataset como hechos Prolog. No uses herramientas.\par
+\noindent Usa solo hechos con estas dos formas (una cláusula por línea, terminada en punto):\par
+\noindent hecho(nombre\_dataset, rol(columna, rol\_elegido)).\par
+\noindent hecho(nombre\_dataset, pertenece\_a(columna\_hija, columna\_padre)).\par
+\smallskip
+\noindent Sustituye nombre\_dataset por el identificador proporcionado abajo.\par
+\noindent En rol\_elegido usa exactamente una de estas opciones: medida, dimension, atributo.\par
+\noindent pertenece\_a indica que la columna hija se agrupa en la columna padre;\allowbreak  por ejemplo, canton pertenece\_a provincia.\par
+\noindent Usa nombres de columnas en minúsculas, sin tildes ni espacios (usa guion bajo si hace falta).\par
+\noindent No añadas comentarios, código ejecutable, variables ni marcas de Markdown.\par
+\smallskip
+\noindent ID DEL DATASET: dataset\_ec\par
+\noindent DESCRIPCIÓN Y FILAS DE EJEMPLO: Archivo: dataset.xlsx | Hoja: Hoja1 | Registros no vacíos: 75376 | Columnas: 12.\par
+\noindent Los datos incluyen fecha, divisiones territoriales y un campo de área en hectáreas. No se dispone de diccionario oficial;\allowbreak  no inventes significados si son ambiguos.\par
+\noindent Correspondencia de nombres originales e identificadores Prolog:\par
+\noindent ANIO\_REPORT = anio\_report\par
+\noindent ANIO = anio\par
+\noindent MES = mes\par
+\noindent DIA = dia\par
+\noindent DPA\_PROVIN = dpa\_provin\par
+\noindent DPA\_DESPRO = dpa\_despro\par
+\noindent DPA\_CANTON = dpa\_canton\par
+\noindent DPA\_DESCAN = dpa\_descan\par
+\noindent DPA\_PARROQ = dpa\_parroq\par
+\noindent DPA\_DESPAR = dpa\_despar\par
+\noindent DESCRIP\_1 = descrip\_1\par
+\noindent AREA\_HA = area\_ha\par
+\smallskip
+\noindent Muestra de 8 filas reales (muestreo reproducible, semilla 2026;\allowbreak  CSV separado por punto y coma):\par
+\noindent anio\_report;\allowbreak anio;\allowbreak mes;\allowbreak dia;\allowbreak dpa\_provin;\allowbreak dpa\_despro;\allowbreak dpa\_canton;\allowbreak dpa\_descan;\allowbreak dpa\_parroq;\allowbreak dpa\_despar;\allowbreak descrip\_1;\allowbreak area\_ha\par
+\noindent 2022;\allowbreak 2019;\allowbreak 12;\allowbreak 19;\allowbreak 12;\allowbreak LOS RIOS;\allowbreak 1209;\allowbreak PALENQUE;\allowbreak 120950;\allowbreak PALENQUE;\allowbreak CABECERA CANTONAL (*);\allowbreak 6.25\par
+\noindent 2022;\allowbreak 2011;\allowbreak 11;\allowbreak 27;\allowbreak 09;\allowbreak GUAYAS;\allowbreak 0913;\allowbreak PALESTINA;\allowbreak 091350;\allowbreak PALESTINA;\allowbreak CABECERA CANTONAL (*);\allowbreak 6.25\par
+\noindent 2022;\allowbreak 2013;\allowbreak 12;\allowbreak 23;\allowbreak 11;\allowbreak LOJA;\allowbreak 1104;\allowbreak CELICA;\allowbreak 110456;\allowbreak SABANILLA;\allowbreak PARROQUIA RURAL;\allowbreak 6.25\par
+\noindent 2022;\allowbreak 2012;\allowbreak 11;\allowbreak 26;\allowbreak 12;\allowbreak LOS RIOS;\allowbreak 1207;\allowbreak VENTANAS;\allowbreak 120752;\allowbreak ZAPOTAL;\allowbreak PARROQUIA RURAL;\allowbreak 6.25\par
+\noindent 2022;\allowbreak 2011;\allowbreak 11;\allowbreak 2;\allowbreak 12;\allowbreak LOS RIOS;\allowbreak 1209;\allowbreak PALENQUE;\allowbreak 120950;\allowbreak PALENQUE;\allowbreak CABECERA CANTONAL (*);\allowbreak 6.25\par
+\noindent 2022;\allowbreak 2013;\allowbreak 12;\allowbreak 4;\allowbreak 11;\allowbreak LOJA;\allowbreak 1110;\allowbreak PUYANGO;\allowbreak 111051;\allowbreak CIANO;\allowbreak PARROQUIA RURAL;\allowbreak 6.25\par
+\noindent 2022;\allowbreak 2018;\allowbreak 12;\allowbreak 7;\allowbreak 11;\allowbreak LOJA;\allowbreak 1105;\allowbreak CHAGUARPAMBA;\allowbreak 110550;\allowbreak CHAGUARPAMBA;\allowbreak CABECERA CANTONAL;\allowbreak 6.25\par
+\noindent 2022;\allowbreak 2016;\allowbreak 11;\allowbreak 26;\allowbreak 09;\allowbreak GUAYAS;\allowbreak 0904;\allowbreak BALZAR;\allowbreak 090450;\allowbreak BALZAR;\allowbreak CABECERA CANTONAL (*);\allowbreak 6.25\par
+\smallskip
+\smallskip
+\noindent Usa únicamente los identificadores de columna mostrados arriba. Asigna exactamente un rol a cada columna y propone solo jerarquías que tengan sentido. Si no estás seguro de una relación, omítela. Devuelve todos los hechos, sin explicaciones fuera de los hechos.\par
+\end{quote}
+
+\noindent\textbf{Prompt de corrección (ronda 1).} Texto reconstruido
+a partir de \path{prompt_correccion/2} de la V2 y las dos
+contradicciones comunicadas; se debe contrastar con el mensaje original
+enviado a Claude antes de certificar su literalidad:
+
+\begin{quote}\small\raggedright
+\noindent Tu descripcion del dataset dataset\_ec tiene contradicciones:\par
+\noindent - En el Excel, dia no determina un unico valor de mes. La dependencia funcional fue refutada: elimina esta arista de agrupacion entre columnas simples. No inventes columnas nuevas;\allowbreak  usa solo las existentes.\par
+\noindent - En el Excel, mes no determina un unico valor de anio. La dependencia funcional fue refutada: elimina esta arista de agrupacion entre columnas simples. No inventes columnas nuevas;\allowbreak  usa solo las existentes.\par
+\noindent Corrigela y devuelve la descripcion completa como hechos hecho(dataset\_ec, ...).\par
+\end{quote}
+
+\noindent\textbf{3. Salida obtenida.} Hechos vigentes de la ronda 0
+(16 hechos), copiados de los resultados comunicados por Matthew. No
+constituyen una transcripción de la respuesta bruta de Claude:
+
+\begin{quote}\small\raggedright
+\noindent \texttt{hecho(dataset\_ec,\allowbreak pertenece\_a(dia,\allowbreak mes)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak pertenece\_a(dpa\_canton,\allowbreak dpa\_provin)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak pertenece\_a(dpa\_parroq,\allowbreak dpa\_canton)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak pertenece\_a(mes,\allowbreak anio)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(anio,\allowbreak dimension)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(anio\_report,\allowbreak dimension)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(area\_ha,\allowbreak medida)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(descrip\_1,\allowbreak atributo)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dia,\allowbreak dimension)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dpa\_canton,\allowbreak dimension)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dpa\_descan,\allowbreak atributo)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dpa\_despar,\allowbreak atributo)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dpa\_despro,\allowbreak atributo)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dpa\_parroq,\allowbreak dimension)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dpa\_provin,\allowbreak dimension)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(mes,\allowbreak dimension)).}\par
+\end{quote}
+
+\noindent Hechos vigentes de la ronda 1 (14 hechos), comunicados por
+Matthew en el JSON de resultados:
+
+\begin{quote}\small\raggedright
+\noindent \texttt{hecho(dataset\_ec,\allowbreak pertenece\_a(dpa\_canton,\allowbreak dpa\_provin)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak pertenece\_a(dpa\_parroq,\allowbreak dpa\_canton)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(anio,\allowbreak dimension)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(anio\_report,\allowbreak dimension)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(area\_ha,\allowbreak medida)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(descrip\_1,\allowbreak atributo)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dia,\allowbreak dimension)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dpa\_canton,\allowbreak dimension)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dpa\_descan,\allowbreak atributo)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dpa\_despar,\allowbreak atributo)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dpa\_despro,\allowbreak atributo)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dpa\_parroq,\allowbreak dimension)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(dpa\_provin,\allowbreak dimension)).}\par
+\noindent \texttt{hecho(dataset\_ec,\allowbreak rol(mes,\allowbreak dimension)).}\par
+\end{quote}
+
+\noindent\textbf{4. Modificación propia realizada.} El grupo aprobó la
+referencia de 14 hechos y autorizó incorporar la regla V2 de
+dependencias funcionales refutadas después de observar que V1 no
+detectaba las aristas temporales. Ejecutó el ciclo, envió a Claude las
+contradicciones y registró la nueva respuesta. No se atribuye a los
+integrantes la eliminación manual de las dos aristas: fue una
+corrección producida por Claude al recibir la retroalimentación.
+
+\noindent\textbf{5. Cómo se verificó el resultado.} La auditoría del
+Excel refutó \texttt{dia} $\to$ \texttt{mes} (31 de 31 claves
+conflictivas) y \texttt{mes} $\to$ \texttt{anio} (11 de 12 claves
+conflictivas). Las ejecuciones de V2 comunicadas por el grupo arrojaron
+2 contradicciones en ronda 0 y 0 en ronda 1. Se retiraron exactamente
+\texttt{pertenece\_a(dia,mes)} y
+\texttt{pertenece\_a(mes,anio)}, sin agregados. F1 aumentó de 0,8667 a
+0,9286, igualando la línea base, aunque \texttt{anio\_report}
+mantuvo un rol distinto del oro. Se comunicaron además 24 de 24 casos
+de prueba aprobados. Deben conservarse los archivos originales de
+Claude y los registros de cada ronda; las copias de hechos vigentes no
+reemplazan las respuestas brutas.
+
+\subsection*{C. ChatGPT: asistencia técnica y documental}
+\noindent\textbf{1. Herramienta utilizada.} ChatGPT (OpenAI). Versión
+exacta no documentada. Asistencia técnica y documental.
+
+\noindent\textbf{2. Prompts exactos enviados (selección documentada).}
+Mensajes completos, sin correcciones ortográficas; no exhaustivos.
+
+\begin{quote}\small\raggedright
+\noindent ok ahora haz el prgrama porfa\par
+\smallskip
+\noindent los integrantes aprueban las etiquetas propuestas en etiquetas.pl, ahora cual es el siguiente paso?\par
+\smallskip
+\noindent SE APRUEBA!\par
+\smallskip
+\noindent ok ahora genera el articulo cientifico tomate tut tiempo y and comprabando todo\par
+\smallskip
+\noindent ahora solo dame el entregable del proyecto que solo tenga lo del ejercicio porfa\par
+\end{quote}
+
+\noindent\textbf{3. Salida obtenida.} Se generaron versiones del programa, predicados Prolog, scripts Python, protocolo de rondas, etiquetas oro propuestas, pruebas, métricas, parche V2, borrador LNCS y paquetes ZIP. Véase \path{EVIDENCIAS_DECLARACION_IA.md}. Parte del código y del manuscrito fueron generados con ChatGPT.
+
+\noindent\textbf{4. Modificación propia realizada.} El grupo eligió el dataset, aprobó las etiquetas oro, autorizó la regla V2 y ejecutó las pruebas y rondas. Matthew aportó la fuente del Excel, resultados y enlaces; Ariel, la interacción de Gemini y la decisión de búsqueda. No hay evidencia de modificaciones manuales específicas al código o manuscrito.
+
+\noindent\textbf{5. Cómo se verificó el resultado.} El grupo ejecutó el programa y comunicó 24/24 pruebas aprobadas en V2 y las métricas de ambas rondas. Se cotejaron las cifras comunicadas y se compiló el artículo con la clase LNCS oficial. Los autores deben confirmar la revisión de citas, texto y código.
+
+\subsection*{Responsabilidad e integridad}
+La IA asistió en la generación de código y del manuscrito. Esta declaración no certifica que ello satisfaga la restricción de uso formativo. Los integrantes deben comunicarlo al docente, revisar y reelaborar autónomamente cuanto corresponda y declarar otros usos reales.
+
+\noindent\textbf{Integrantes responsables de la revisión:} Matthew
+Feijoo, Ariel Serrano y Abby Román.
+
+\noindent\textbf{Evidencias:} los registros textuales disponibles se
+adjuntan en \path{evidencia_ia/} del paquete editable. Los enlaces al
+repositorio y al video constan en las notas al pie del artículo.
+

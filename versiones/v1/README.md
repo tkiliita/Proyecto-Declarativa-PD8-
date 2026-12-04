@@ -1,0 +1,2 @@
+# Variante V1
+Archivos de la versión de evaluación anterior a la regla de jerarquía no funcional (recuperados del paquete de evaluación original). No se ejecutan directamente desde esta carpeta: desde la raíz ejecutar python reproducir.py --version v1. El script copia el código común V2 a un directorio temporal, instala estos archivos V1, conserva las etiquetas aprobadas y utiliza solamente la ronda 0 archivada. Los archivos de la versión principal no se alteran. La prueba V1 produce 22 casos; la regla adicional de V2 incorpora dos casos más.

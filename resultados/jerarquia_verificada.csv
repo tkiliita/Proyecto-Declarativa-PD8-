@@ -1,0 +1,20 @@
+﻿tipo,comprobacion,filas_evaluadas,filas_omitidas,claves_distintas,claves_o_filas_conflictivas,filas_en_conflicto,cumple,ejemplos
+dependencia_funcional,DPA_PARROQ -> DPA_CANTON,75376,0,367,0,0,SI,[]
+dependencia_funcional,DPA_CANTON -> DPA_PROVIN,75376,0,131,0,0,SI,[]
+dependencia_funcional,DPA_PARROQ -> DPA_PROVIN,75376,0,367,0,0,SI,[]
+dependencia_funcional,DPA_PROVIN -> DPA_DESPRO,75376,0,18,0,0,SI,[]
+dependencia_funcional,DPA_CANTON -> DPA_DESCAN,75376,0,131,0,0,SI,[]
+dependencia_funcional,DPA_PARROQ -> DPA_DESPAR,75376,0,367,0,0,SI,[]
+dependencia_funcional,DPA_PARROQ -> DESCRIP_1,75376,0,367,0,0,SI,[]
+dependencia_funcional,DPA_DESPRO -> DPA_PROVIN,75376,0,18,0,0,SI,[]
+dependencia_funcional,DPA_DESCAN -> DPA_CANTON,75376,0,130,1,196,NO,"[{""clave"": [""BOLIVAR""], ""valores_distintos"": [[""1302""], [""0402""]]}]"
+dependencia_funcional,DPA_DESPAR -> DPA_PARROQ,75376,0,354,13,5298,NO,"[{""clave"": [""LA VICTORIA""], ""valores_distintos"": [[""110852""], [""071450""]]}, {""clave"": [""SABANILLA""], ""valores_distintos"": [[""110456""], [""091452""]]}, {""clave"": [""EL TAMBO""], ""valores_distintos"": [[""110351""], [""030550""]]}]"
+dependencia_funcional,DIA -> MES,75376,0,31,31,75376,NO,"[{""clave"": [17], ""valores_distintos"": [[11], [12], [9], [6]]}, {""clave"": [22], ""valores_distintos"": [[11], [10], [6], [12]]}, {""clave"": [21], ""valores_distintos"": [[11], [9], [12], [7]]}]"
+dependencia_funcional,MES -> ANIO,75376,0,12,11,74866,NO,"[{""clave"": [11], ""valores_distintos"": [[2016], [2013], [2010], [2012]]}, {""clave"": [12], ""valores_distintos"": [[2013], [2010], [2016], [2014]]}, {""clave"": [10], ""valores_distintos"": [[2010], [2016], [2018], [2013]]}]"
+dependencia_funcional,ANIO+MES+DIA -> ANIO+MES,75376,0,611,0,0,SI,[]
+dependencia_funcional,ANIO+MES -> ANIO,75376,0,75,0,0,SI,[]
+dependencia_funcional,ANIO -> ANIO_REPORT,75376,0,10,0,0,SI,[]
+consistencia_filas,prefijo_canton_provincia,75376,0,,0,0,SI,[]
+consistencia_filas,prefijo_parroquia_canton,75376,0,,0,0,SI,[]
+consistencia_filas,longitud_formato_codigo,75376,0,,0,0,SI,[]
+consistencia_filas,fecha_valida,75376,0,,0,0,SI,[]

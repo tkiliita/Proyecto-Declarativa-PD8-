@@ -1,0 +1,32 @@
+Para medir cómo reglas en Prolog corrigen contradicciones en las descripciones generadas por una IA, necesitas un dataset real en español que tenga *relaciones jerárquicas, categorías anidadas, dependencias o atributos cruzados* (donde una IA pueda inventar o invertir relaciones fácilmente, como jerarquías territoriales, catálogos de instituciones/programas, presupuestos o inventarios).
+
+### 1. Dónde sacar datasets abiertos y en español
+
+*Datos Abiertos del Ecuador:* Ideal por su contexto local, idioma español y estructura administrativa (provincias, cantones, parroquias, instituciones públicas, salud, educación, ambiente). Busca conjuntos en CSV o JSON con catálogos o registros territoriales/institucionales.
+*INEC (Instituto Nacional de Estadística y Censos de Ecuador):* Excelente para tablas con códigos territoriales (DPA), categorías demográficas, educativas o económicas donde se repiten jerarquías y clasificaciones oficiales.
+*datos.gob.es (Portal de Datos Abiertos de España):* Amplio catálogo en español con archivos CSV/JSON/XML sobre administraciones, transporte, cultura, medio ambiente y sectores públicos.
+*Kaggle:* Filtra por idioma o país/región y formatos tabulares (CSV/JSON). Conviene revisar que la licencia sea abierta (CC0, CC BY, ODC-BY) y que los campos estén en español.
+*GitHub (repositorios de datos abiertos):* Útil para datasets limpios en CSV o JSON (por ejemplo, división político-administrativa, catálogos de centros educativos o establecimientos), verificando siempre la fuente original y su licencia.
+
+---
+
+### 2. Cómo buscar el dataset adecuado para tu experimento en Prolog + IA
+
+El dataset ideal no es necesariamente enorme, sino *rico en relaciones entre columnas o entidades* para que la IA genere descripciones con posibles inconsistencias y Prolog pueda auditarlas:
+
+*Busca relaciones asimétricas o jerárquicas:*
+Elige tablas con pares de columnas como provincia -> cantón -> parroquia, categoría padre -> subcategoría, dependencia -> entidad o rol -> permiso. Son perfectas para detectar ciclos (A dentro de B y B dentro de A), duplicidades o inversiones de nivel.
+*Asegúrate de tener un "suelo de verdad" (ground truth) o reglas de dominio claras:*
+Si el dataset tiene códigos oficiales o una estructura clara, podrás verificar objetivamente si la corrección de la IA realmente se acerca a la realidad y no solo "suena coherente".
+*Revisa el tamaño y la limpieza previa:*
+Un archivo CSV de unas pocas decenas o cientos de filas (o un extracto bien documentado) suele ser más práctico para iterar rápido, generar descripciones con la IA, evaluar antes/después y medir mejoras sin perderte en ruido de formato.
+*Verifica la licencia y el idioma:*
+Confirma que todos los encabezados, valores categóricos y textos relevantes estén en español y permitan uso académico sin restricciones.
+
+---
+
+### 3. Criterios rápidos para evaluar si el dataset sirve
+
+*¿Tiene al menos 3–5 columnas relacionadas entre sí?* (Por ejemplo: ubicación, tipo/categoría, institución, estado o valor).
+*¿Provoca ambigüedad al describirlo?* Si al pedirle a la IA que resuma qué representa cada columna o cómo se relacionan puede mezclar niveles o asumir direcciones incorrectas, es un buen candidato.
+*¿Es fácil traducir sus hechos a predicados en Prolog?* Por ejemplo, hechos como pertenece_a(canton, provincia) o nivel_jerarquico(provincia, 1) permiten escribir reglas limpias para detectar ciclos, contradicciones de cardinalidad o inconsistencias de tipo.

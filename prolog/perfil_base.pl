@@ -1,0 +1,22 @@
+% Generado por datos/preparar_linea_base.py sin consultar etiquetas ni IA.
+tipo_columna(dataset_ec, anio_report, numerica).
+tipo_columna(dataset_ec, anio, numerica).
+tipo_columna(dataset_ec, mes, numerica).
+tipo_columna(dataset_ec, dia, numerica).
+tipo_columna(dataset_ec, dpa_provin, texto).
+tipo_columna(dataset_ec, dpa_despro, texto).
+tipo_columna(dataset_ec, dpa_canton, texto).
+tipo_columna(dataset_ec, dpa_descan, texto).
+tipo_columna(dataset_ec, dpa_parroq, texto).
+tipo_columna(dataset_ec, dpa_despar, texto).
+tipo_columna(dataset_ec, descrip_1, texto).
+tipo_columna(dataset_ec, area_ha, numerica).
+dependencia_verificada(dataset_ec, dpa_parroq, dpa_canton).
+dependencia_verificada(dataset_ec, dpa_canton, dpa_provin).
+dependencia_verificada(dataset_ec, dpa_parroq, dpa_provin).
+dependencia_verificada(dataset_ec, dpa_provin, dpa_despro).
+dependencia_verificada(dataset_ec, dpa_canton, dpa_descan).
+dependencia_verificada(dataset_ec, dpa_parroq, dpa_despar).
+dependencia_verificada(dataset_ec, dpa_parroq, descrip_1).
+dependencia_verificada(dataset_ec, dpa_despro, dpa_provin).
+dependencia_verificada(dataset_ec, anio, anio_report).

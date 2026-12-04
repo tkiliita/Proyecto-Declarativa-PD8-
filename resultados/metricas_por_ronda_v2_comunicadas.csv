@@ -1,0 +1,4 @@
+condicion,ronda,referencia,version_reglas,precision,exhaustividad,f1,hechos,oro,tp,fp,fn,contradicciones,ciclo,doble_rol,padre_multiple,medida_en_jerarquia,columna_desconocida,jerarquia_no_funcional
+linea_base,,aprobado,v2,0.9285714285714286,0.9285714285714286,0.9285714285714286,14,14,13,1,1,0,0,0,0,0,0,0
+ia,0,aprobado,v2,0.8125,0.9285714285714286,0.8666666666666666,16,14,13,3,1,2,0,0,0,0,0,2
+ia,1,aprobado,v2,0.9285714285714286,0.9285714285714286,0.9285714285714286,14,14,13,1,1,0,0,0,0,0,0,0

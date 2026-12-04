@@ -1,0 +1,233 @@
+% Borrador de apoyo: revisar, adaptar y completar por los tres integrantes.
+% La clase oficial llncs.cls se distribuye sin cambios.
+\documentclass[runningheads]{llncs}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\urldef{\fuenteDatos}\url{https://www.datosabiertos.gob.ec/dataset/superficie-de-cobertura-vegetal-afectada-por-incendios-forestales/resource/e2db8cda-8661-4fa1-9f7c-b52e8ef35579}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\keywordname}{Palabras clave.}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Referencias}
+\begin{document}
+\title{Corrección de descripciones de datos generadas por IA mediante reglas declarativas en Prolog}
+\titlerunning{Corrección de descripciones de datos mediante Prolog}
+\author{Matthew Feijoo \and Ariel Serrano \and Abby Román}
+\authorrunning{M. Feijoo et al.}
+\institute{Universidad del Azuay, Cuenca, Ecuador}
+\maketitle
+\begin{center}
+\small\textit{Correcting AI-Generated Dataset Descriptions Using Declarative Rules in Prolog}
+\end{center}
+
+\begin{abstract}
+Los modelos de lenguaje generan descripciones estructuradas de conjuntos de datos, pero también relaciones incompatibles con los valores observados. Para el tema PD8 se implementa un ciclo de generación, validación y corrección con SWI-Prolog. El sistema recibe hechos sobre roles de columnas y jerarquías, identifica contradicciones, produce explicaciones para el modelo y conserva persistentemente la descripción y su historial. Se estudian 75.376 registros y 12 columnas de un dataset ecuatoriano sobre cobertura vegetal afectada por incendios forestales, con una referencia de 14 hechos aprobada por el grupo. La primera versión omitió dos relaciones temporales inválidas. Una segunda versión exploratoria incorporó dependencias funcionales refutadas empíricamente: detectó las dos contradicciones, eliminadas tras una ronda de corrección. La precisión aumentó de 0,8125 a 0,9286 y F1 de 0,8667 a 0,9286; la exhaustividad se mantuvo en 0,9286. La descripción final igualó a la línea base determinista, pero conservó un rol incorrecto. La validación simbólica mejoró la descripción sin garantizar su exactitud semántica.
+\keywords{Programación declarativa; Prolog; Modelos de lenguaje; Dependencias funcionales; Validación de datos}
+\end{abstract}
+
+% English abstract is presented under an independent label to retain LNCS layout.
+\begin{quote}\small
+\textbf{Abstract.} We evaluate a declarative SWI-Prolog workflow that detects contradictions in AI-generated dataset descriptions, returns explanations, and persists corrections. On 75,376 Ecuadorian wildfire-related records, an exploratory extension based on refuted functional dependencies improved F1 from 0.8667 to 0.9286 after one correction, matching a deterministic baseline. Both detected contradictions disappeared, but one incorrect role remained.
+
+\textbf{Keywords:} Declarative programming $\cdot$ Prolog $\cdot$ Language models $\cdot$ Functional dependencies $\cdot$ Data validation
+\end{quote}
+
+\section{Introducción}
+Los modelos de lenguaje facilitan la generación de catálogos semánticos, pero una descripción plausible puede contener relaciones incompatibles con los datos. Combinar estos modelos con solucionadores simbólicos permite comprobar sus salidas mediante condiciones explícitas \cite{pan2023,xu2024}. En KORI, el catálogo semántico modela roles y relaciones de agrupación de las columnas. El tema PD8 propone que la IA genere hechos, las reglas detecten contradicciones y el modelo reciba explicaciones para corregirlas. No se busca predecir incendios, sino validar la descripción de un esquema.
+
+\textbf{Pregunta y objetivo.} ¿Cuánto mejora la exactitud de una descripción de datos al recibir retroalimentación de reglas declarativas? Se implementa un ciclo con núcleo en Prolog y se compara la descripción inicial con la final, considerando el grado de coincidencia con una referencia humana y las contradicciones. Los aportes son una base persistente, reglas explicables, una comprobación de dependencias funcionales y un protocolo con línea base sin IA.\footnote{Repositorio del proyecto: \url{https://github.com/tkiliita/Proyecto-Declarativa-PD8-}.}\footnote{Video de demostración: \url{https://youtu.be/efH-8an8xvw}.}
+
+\section{Fundamentos y trabajos relacionados}
+\paragraph{Programación lógica declarativa} Una cláusula de Horn definida $H \leftarrow B_1,\ldots,B_n$ afirma $H$ cuando se satisfacen las metas; un hecho no tiene cuerpo. La resolución SLD selecciona una meta, la unifica con una cabeza aplicable y continúa con las metas resultantes \cite{lloyd1987}. La unificación hace compatibles términos mediante sustituciones. Operacionalmente Prolog ordena metas y retrocede al fallar \cite{sterling1994,bramer2013}. La negación por fallo supone información disponible; no demostrar una meta en la base no demuestra su falsedad universal.
+
+\paragraph{Validación simbólica y dependencias funcionales} Logic-LM combina representaciones simbólicas y solucionadores \cite{pan2023}; Xu et al. investigan razonamiento simbólico fiel \cite{xu2024}. Aquí el problema se restringe a dos clases de hechos de un esquema tabular. Chain-of-Verification separa el borrador de la verificación \cite{dhuliawala2024}; SelfCheckGPT explora la consistencia entre generaciones \cite{manakul2023}. Una respuesta repetida y coherente no garantiza que concuerde con los registros: nuestro sistema añade un verificador determinista externo.
+
+Una dependencia funcional $X\to Y$ se cumple en una relación si dos filas con igual $X$ tienen igual $Y$. TANE descubre dependencias exactas y aproximadas \cite{huhtala1999}. No se implementa TANE: se comprueba un conjunto explícito de pares. Una dependencia válida no prueba una jerarquía conceptual, pero una refutada contradice una agrupación de clave simple bajo nuestra convención.
+
+\section{Diseño de la solución}
+\paragraph{Datos y semántica} Datos Abiertos Ecuador publica el recurso de superficie quemada del Ministerio del Ambiente, Agua y Transición Ecológica, sobre cobertura vegetal afectada por fuego, corte 2019, licencia Creative Commons no comercial \cite{maate}. Se auditaron 75.376 filas no vacías y 12 columnas del archivo \texttt{dataset.xlsx}, hoja \texttt{Hoja1}. La conversión CSV a XLSX está por documentar.
+
+La referencia (oro), aprobada por el grupo antes de evaluar las respuestas, contiene un rol por columna y dos aristas directas entre dimensiones de clave simple.
+
+\begin{itemize}
+\item Dimensiones: \texttt{anio}, \texttt{mes}, \texttt{dia}, \texttt{dpa\_provin}, \texttt{dpa\_canton}, \texttt{dpa\_parroq}.
+\item Atributos: \texttt{anio\_report}, \texttt{dpa\_despro}, \texttt{dpa\_descan}, \texttt{dpa\_despar}, \texttt{descrip\_1}.
+\item Medida: \texttt{area\_ha}. Jerarquía: parroquia $\to$ cantón $\to$ provincia (códigos).
+\end{itemize}
+
+Los códigos conservan ceros iniciales. El año de reporte, constante (2022), es metadato; el área, constante (6,25 ha), es medida por su unidad, no necesariamente sumable. Nombres y \texttt{descrip\_1} son atributos descriptivos. La fecha no genera aristas simples; son decisiones semánticas, no certificación oficial.
+
+\paragraph{Arquitectura y representación} En la Fig.~\ref{fig:arquitectura}, Python/Tkinter captura y muestra datos e invoca SWI-Prolog por JSON. Prolog valida, infiere, explica y actualiza. La IA externa recibe mensajes manualmente, sin API.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.90\linewidth]{figuras/arquitectura.pdf}
+\caption{Arquitectura del ciclo PD8.}
+\label{fig:arquitectura}
+\end{figure}
+
+Hecho: \texttt{hecho(dataset\_ec,} \texttt{rol(area\_ha,medida)).}\par
+El lector acepta términos cerrados \texttt{hecho/2} del dataset esperado; rechaza entradas inválidas y no ejecuta código. Guarda en \texttt{desc/2}; \texttt{columna\_dataset/2} permite contrastar nombres.
+
+\paragraph{Reglas y alcance} V1 detecta ciclos, dobles roles, padres múltiples, medidas en jerarquías y columnas desconocidas. Un ciclo es una ruta que vuelve al nodo inicial. Padres múltiples se conserva como alerta: contradicción bajo padre único y niveles directos (geografía auditada), advertencia en jerarquías alternativas compatibles.
+
+V2, aprobada tras observar el resultado de V1, agrega una regla que unifica una arista con una dependencia refutada:
+\begin{verbatim}
+contradiccion(D, jerarquia_no_funcional(H, P)) :-
+    desc(D, pertenece_a(H, P)),
+    dependencia_refutada(D, H, P).
+\end{verbatim}
+La auditoría genera los hechos refutados sin oro; no se marcan pares no examinados. Las claves compuestas aún no se representan.
+
+\section{Implementación declarativa}
+\subsection{Recursividad y resolución}
+El predicado \texttt{ruta/5} representa un camino y evita revisitar nodos. El código contiene ambos casos propios:
+\begin{verbatim}
+ruta(D, A, Meta, _, [Meta]) :-
+    desc(D, pertenece_a(A, Meta)).
+ruta(D, A, Meta, Vis, [B|R]) :-
+    desc(D, pertenece_a(A, B)),
+    B \== Meta,
+    \+ memberchk(B, Vis),
+    ruta(D, B, Meta, [B|Vis], R).
+\end{verbatim}
+Declarativamente, una ruta es directa o un paso válido seguido de una ruta. Operacionalmente se prueba la arista directa, se unifica un sucesor no visitado, se recurre y se retrocede si falla. Consulta con los hechos finales:
+\begin{verbatim}
+?- ruta(dataset_ec,dpa_parroq,dpa_provin,
+        [dpa_parroq],Camino).
+\end{verbatim}
+debe devolver el camino cantón, provincia. \texttt{trace/0} permite observar llamada, éxito, reintento y fallo. La segunda recursión transforma una lista de contradicciones en explicaciones:
+\begin{verbatim}
+explicar_todas([], []).
+explicar_todas([C|Cs], [T|Ts]) :-
+    explicar(C, T),
+    explicar_todas(Cs, Ts).
+\end{verbatim}
+\texttt{contradicciones/2} reúne alternativas con \texttt{findall/3} y elimina duplicados con \texttt{sort/2}. Las explicaciones describen condiciones infringidas, sin incluir el oro.
+
+\subsection{Aprendizaje persistente}
+Se aprende conocimiento simbólico, no pesos del modelo. La declaración real de \texttt{library(persistency)} es:
+\begin{verbatim}
+:- persistent
+       desc(dataset:atom, hecho:any),
+       historial(dataset:atom, ronda:integer,
+                 accion:atom, hecho:any).
+\end{verbatim}
+\texttt{db\_attach/2} conecta el archivo \texttt{conocimiento/aprendido.db}. \texttt{reemplazar/3} valida y calcula diferencias entre conjuntos ordenados. \texttt{retract\_desc(D,H)} retira; \texttt{assert\_desc(D,H)} agrega. \texttt{assert\_historial(D,Ronda,retirado,H)} registra el retiro (análogamente, agregado). La biblioteca escribe los cambios y los recupera tras reiniciar.
+
+\paragraph{Evidencia de programación declarativa} La Tabla~\ref{tab:evidencia} ubica las características en V2 (archivos .pl en prolog/, salvo consultas en demo/), a partir del script \texttt{generar\_\allowbreak tabla\_\allowbreak evidencia.py}. El mismo \texttt{desc/2} permite consultar el rol de una columna o enumerar columnas de un rol; el video mostrará alternativas con retroceso, traza de ruta y persistencia. Los minutos se completarán tras grabar.
+
+\begin{table}[!t]
+\centering
+\caption{Matriz de evidencia de características declarativas.}
+\label{tab:evidencia}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\input{tabla_evidencia.tex}
+\end{table}
+
+\section{Experimentación y resultados}
+\subsection{Protocolo y comparación}
+La ronda 0 usa \texttt{prompt\_dataset\_}\allowbreak\texttt{ec.txt} con las 12 columnas y ocho filas reproducibles. El modelo reportado por el grupo para el 3 de diciembre de 2026 es Claude Sonnet 5.5, configuración Medium (confirmar identificador exacto en el registro). El protocolo prevé conversación nueva por dataset, respuestas sin edición en las carpetas de ronda y corrección en la misma conversación con \texttt{prompt\_correccion/2}. Se detiene cuando no hay alertas o se completan tres rondas de corrección.
+
+V1 terminó en ronda 0 sin alertas. Se detectaron después aristas incompatibles con el Excel, se aprobó V2 y se reutilizó la respuesta inicial intacta. V2 es exploratoria, no una réplica independiente ni una evaluación confirmatoria predefinida. Los scripts reproducen las rondas en una base aislada y registran hechos y cambios.
+
+La línea base distingue nombres temporales (prefijo \texttt{anio}, \texttt{mes}, \texttt{dia}) y códigos geográficos como dimensiones, otras columnas numéricas como medidas y las textuales restantes como atributos. Conecta niveles geográficos consecutivos con dependencias verificadas, sin consultar IA ni oro. Utiliza las mismas métricas; el contraste principal es ronda 0 versus final.
+
+\subsection{Auditoría del conjunto}
+Para cada valor determinante se cuentan sus dependientes distintos. La Tabla~\ref{tab:df} extrae la auditoría \texttt{jerarquia\_verificada.csv}: 75.376 filas sin omisiones, 367 parroquias, 131 cantones y 18 provincias. No hubo prefijos o longitudes de códigos incorrectos ni fechas inválidas según las comprobaciones.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Dependencias funcionales observadas y refutadas.}
+\label{tab:df}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{4.5cm}rrrl@{}}
+\hline
+Dependencia & Claves & Claves en conflicto & Filas afectadas & Cumple \\
+\hline
+Parroquia $\to$ cantón (códigos) & 367 & 0 & 0 & Sí \\
+Cantón $\to$ provincia (códigos) & 131 & 0 & 0 & Sí \\
+Parroquia $\to$ provincia (códigos) & 367 & 0 & 0 & Sí \\
+Nombre cantón $\to$ código cantón & 130 & 1 & 196 & No \\
+Nombre parroquia $\to$ código parroquia & 354 & 13 & 5298 & No \\
+Día $\to$ mes & 31 & 31 & 75.376 & No \\
+Mes $\to$ año & 12 & 11 & 74.866 & No \\
+(Año, mes, día) $\to$ (año, mes) & 611 & 0 & 0 & Sí \\
+\hline
+\end{tabular}
+\end{table}
+
+Las filas asociadas pertenecen a claves con conflicto; no indican el mínimo de celdas a cambiar. BOLIVAR designa dos cantones distintos: los códigos son preferibles a nombres como claves. La dependencia compuesta se cumple por proyección. Las dos dependencias temporales simples generan las alertas V2.
+
+\subsection{Métricas y resultados}
+Se evalúan hechos atómicos, una granularidad afín a la evaluación factual \cite{min2023}. Sea $S_r$ el conjunto de hechos de la ronda y $G$ el oro; $TP=|S_r\cap G|$, $FP=|S_r\setminus G|$ y $FN=|G\setminus S_r|$. \texttt{exactitud/4} calcula precisión $P$, exhaustividad $R$ y F1 \cite{sokolova2009}:
+\begin{equation}
+P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R}.
+\end{equation}
+Sin oro, la evaluación devuelve un error explícito. Se cuentan además contradicciones únicas por tipo, que no equivalen a falsos positivos.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Resultados ejecutados por el grupo (oro de 14 hechos).}
+\label{tab:resultados}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrrrrrrrr@{}}
+\hline
+Condición & Hechos & TP & FP & FN & Prec. & Rec. & F1 & Contr. \\
+\hline
+Línea base & 14 & 13 & 1 & 1 & 0,9286 & 0,9286 & 0,9286 & 0 \\
+V1, ronda 0 & 16 & 13 & 3 & 1 & 0,8125 & 0,9286 & 0,8667 & 0 \\
+V2, ronda 0 & 16 & 13 & 3 & 1 & 0,8125 & 0,9286 & 0,8667 & 2 \\
+V2, ronda 1 & 14 & 13 & 1 & 1 & 0,9286 & 0,9286 & 0,9286 & 0 \\
+\hline
+\end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:resultados} transcribe los CSV de métricas comunicados por el grupo. V2 aumentó precisión en 11,61 puntos porcentuales y F1 en 6,19; exhaustividad permaneció igual. Eliminó dos de los tres falsos positivos (66,7\%). Las dos alertas fueron de tipo \texttt{jerarquia\_no\_funcional}; los restantes cinco tipos tuvieron cero casos en todas las rondas reales. La Fig.~\ref{fig:f1} es la gráfica generada por el grupo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{figuras/f1_por_ronda_v2.png}
+\caption{F1 por ronda de la V2 exploratoria frente a la línea base sin IA. Datos de la ejecución real.}
+\label{fig:f1}
+\end{figure}
+
+El historial de \texttt{ronda1.json} registró la eliminación de las aristas día--mes y mes--año, sin agregados. Persistió el rol dimensión de \texttt{anio\_report}, etiquetado atributo en el oro; la línea base comete el mismo error por su prefijo. La descripción final igualó la línea base, no la superó: cero alertas no significa exactitud perfecta.
+
+\paragraph{Pruebas y reproducibilidad} El grupo informó 22/22 pruebas aprobadas en V1 y 24/24 en V2: contradicciones, rutas, entradas inválidas, evaluación sin oro y persistencia tras reinicio. No se confunden los casos controlados con las respuestas de IA. El paquete final debe preservar datos, referencia, respuestas, resultados y versiones del software.
+
+\section{Conclusiones, limitaciones y trabajo futuro}
+La validación con reglas y persistencia habilitó una corrección trazable: V1 omitió los errores temporales; V2 los detectó y eliminó en una ronda, mejorando F1 a 0,9286 e igualando la línea base. Persistió un rol incorrecto.
+
+El alcance se limita a un dataset de 12 columnas, un modelo y una conversación, ocho filas en el prompt, 14 etiquetas acordadas por el grupo y una regla añadida tras observar el resultado inicial. No se mide variabilidad entre ejecuciones. Las dependencias empíricas pueden ser accidentales, el vocabulario no representa claves compuestas y las alertas de padres múltiples requieren contexto. A futuro: predefinir reglas, ampliar modelos y datos, admitir claves compuestas, separar advertencias y contrastar un diccionario oficial.
+
+\begin{thebibliography}{11}
+\bibitem{pan2023}
+Pan, L., Albalak, A., Wang, X., Wang, W.: Logic-LM: Empowering large language models with symbolic solvers for faithful logical reasoning. In: Findings of EMNLP 2023, pp. 3806--3824 (2023). \doi{10.18653/v1/2023.findings-emnlp.248}
+\bibitem{xu2024}
+Xu, J., Fei, H., Pan, L., Liu, Q., Lee, M.-L., Hsu, W.: Faithful logical reasoning via symbolic chain-of-thought. In: ACL 2024, vol. 1, pp. 13326--13365 (2024). \doi{10.18653/v1/2024.acl-long.720}
+\bibitem{lloyd1987}
+Lloyd, J.W.: Foundations of Logic Programming. 2nd edn. Springer, Berlin, Heidelberg (1987). \doi{10.1007/978-3-642-83189-8}
+\bibitem{sterling1994}
+Sterling, L.S., Shapiro, E.Y.: The Art of Prolog: Advanced Programming Techniques. 2nd edn. MIT Press (1994). ISBN 9780262193382
+\bibitem{bramer2013}
+Bramer, M.: Logic Programming with Prolog. 2nd edn. Springer, London (2013). \doi{10.1007/978-1-4471-5487-7}
+\bibitem{dhuliawala2024}
+Dhuliawala, S., Komeili, M., Xu, J., Raileanu, R., Li, X., Celikyilmaz, A., Weston, J.: Chain-of-verification reduces hallucination in large language models. In: Findings of ACL 2024, pp. 3563--3578 (2024). \doi{10.18653/v1/2024.findings-acl.212}
+\bibitem{manakul2023}
+Manakul, P., Liusie, A., Gales, M.: SelfCheckGPT: Zero-resource black-box hallucination detection for generative large language models. In: EMNLP 2023, pp. 9004--9017 (2023). \doi{10.18653/v1/2023.emnlp-main.557}
+\bibitem{huhtala1999}
+Huhtala, Y., Kärkkäinen, J., Porkka, P., Toivonen, H.: TANE: An efficient algorithm for discovering functional and approximate dependencies. The Computer Journal \textbf{42}(2), 100--111 (1999). \doi{10.1093/comjnl/42.2.100}
+\bibitem{maate}
+Ministerio del Ambiente, Agua y Transición Ecológica: Superficie de cobertura vegetal afectada por incendios forestales. Recurso MAATE\_Superficie\_quemada\_2019DIC.csv. Datos Abiertos Ecuador. Actualizado el 22 de julio de 2025. \fuenteDatos{} (consultado el 3 de diciembre de 2026).
+\bibitem{min2023}
+Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W.-t., Koh, P., Iyyer, M., Zettlemoyer, L., Hajishirzi, H.: FActScore: Fine-grained atomic evaluation of factual precision in long form text generation. In: EMNLP 2023, pp. 12076--12100 (2023). \doi{10.18653/v1/2023.emnlp-main.741}
+\bibitem{sokolova2009}
+Sokolova, M., Lapalme, G.: A systematic analysis of performance measures for classification tasks. Information Processing \& Management \textbf{45}(4), 427--437 (2009). \doi{10.1016/j.ipm.2009.03.002}
+\end{thebibliography}
+
+\input{anexo_ia.tex}
+
+\end{document}

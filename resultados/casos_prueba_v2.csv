@@ -1,0 +1,25 @@
+﻿caso,esperado,obtenido,ok
+ciclo,"[ciclo([canton,provincia,canton])]","[ciclo([canton,provincia,canton])]",SI
+doble_rol,"[doble_rol(precio,dimension,medida)]","[doble_rol(precio,dimension,medida)]",SI
+padre_multiple,"[padre_multiple(parroquia,canton,provincia)]","[padre_multiple(parroquia,canton,provincia)]",SI
+medida_en_jerarquia,[medida_en_jerarquia(area)],[medida_en_jerarquia(area)],SI
+columna_desconocida,[columna_desconocida(columna_inventada)],[columna_desconocida(columna_inventada)],SI
+jerarquia_no_funcional,"[jerarquia_no_funcional(dia,mes),jerarquia_no_funcional(mes,anio)]","[jerarquia_no_funcional(dia,mes),jerarquia_no_funcional(mes,anio)]",SI
+jerarquia_funcional,[],[],SI
+ruta_directa,[canton],[canton],SI
+ruta_recursiva,"[canton,provincia]","[canton,provincia]",SI
+ruta_sin_salida,sin_camino,sin_camino,SI
+entrada_variable,rechazada,rechazada,SI
+entrada_rol_invalido,rechazada,rechazada,SI
+entrada_otro_dataset,rechazada,rechazada,SI
+entrada_directiva,rechazada,rechazada,SI
+entrada_sintaxis,rechazada,rechazada,SI
+entrada_valida,"[rol(area,medida)]","[rol(area,medida)]",SI
+lista_base,[],[],SI
+lista_recursiva,2,2,SI
+correccion_historial,"[agregado-rol(area,medida),retirado-rol(area,dimension)]","[agregado-rol(area,medida),retirado-rol(area,dimension)]",SI
+sin_etiquetas,error_explicito,error_explicito,SI
+metricas_conjuntos,correcto,correcto,SI
+linea_base_12_roles,12,12,SI
+persistencia_tras_reinicio,"{""alertas_antes"": 3, ""alertas_despues"": 0, ""hechos_persisten"": true, ""historial_persiste"": true}","{""alertas_antes"": 3, ""alertas_despues"": 0, ""hechos_persisten"": true, ""historial_persiste"": true}",SI
+rechazo_atomico_entrada,true,true,SI

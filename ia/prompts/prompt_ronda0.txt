@@ -1,0 +1,13 @@
+Describe el siguiente dataset como hechos Prolog. No uses herramientas.
+Usa solo hechos con estas dos formas (una cláusula por línea, terminada en punto):
+hecho(nombre_dataset, rol(columna, rol_elegido)).
+hecho(nombre_dataset, pertenece_a(columna_hija, columna_padre)).
+
+Sustituye nombre_dataset por el identificador proporcionado abajo.
+En rol_elegido usa exactamente una de estas opciones: medida, dimension, atributo.
+pertenece_a indica que la columna hija se agrupa en la columna padre; por ejemplo, canton pertenece_a provincia.
+Usa nombres de columnas en minúsculas, sin tildes ni espacios (usa guion bajo si hace falta).
+No añadas comentarios, código ejecutable, variables ni marcas de Markdown.
+
+ID DEL DATASET: [escribir aquí]
+DESCRIPCIÓN Y FILAS DE EJEMPLO: [pegar aquí]

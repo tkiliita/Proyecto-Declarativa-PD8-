@@ -1,0 +1,1 @@
+(Se genera con ?- prompt_correccion(DATASET, T).  Pegar T en la MISMA conversacion.)

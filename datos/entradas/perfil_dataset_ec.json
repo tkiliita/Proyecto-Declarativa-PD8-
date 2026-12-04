@@ -1,0 +1,58 @@
+{
+  "id": "dataset_ec",
+  "archivo": "datos/originales/dataset.xlsx",
+  "hoja": "Hoja1",
+  "registros": 75376,
+  "columnas": [
+    [
+      "ANIO_REPORT",
+      "anio_report"
+    ],
+    [
+      "ANIO",
+      "anio"
+    ],
+    [
+      "MES",
+      "mes"
+    ],
+    [
+      "DIA",
+      "dia"
+    ],
+    [
+      "DPA_PROVIN",
+      "dpa_provin"
+    ],
+    [
+      "DPA_DESPRO",
+      "dpa_despro"
+    ],
+    [
+      "DPA_CANTON",
+      "dpa_canton"
+    ],
+    [
+      "DPA_DESCAN",
+      "dpa_descan"
+    ],
+    [
+      "DPA_PARROQ",
+      "dpa_parroq"
+    ],
+    [
+      "DPA_DESPAR",
+      "dpa_despar"
+    ],
+    [
+      "DESCRIP_1",
+      "descrip_1"
+    ],
+    [
+      "AREA_HA",
+      "area_ha"
+    ]
+  ],
+  "muestra_csv": "anio_report;anio;mes;dia;dpa_provin;dpa_despro;dpa_canton;dpa_descan;dpa_parroq;dpa_despar;descrip_1;area_ha\n2022;2019;12;19;12;LOS RIOS;1209;PALENQUE;120950;PALENQUE;CABECERA CANTONAL (*);6.25\n2022;2011;11;27;09;GUAYAS;0913;PALESTINA;091350;PALESTINA;CABECERA CANTONAL (*);6.25\n2022;2013;12;23;11;LOJA;1104;CELICA;110456;SABANILLA;PARROQUIA RURAL;6.25\n2022;2012;11;26;12;LOS RIOS;1207;VENTANAS;120752;ZAPOTAL;PARROQUIA RURAL;6.25\n2022;2011;11;2;12;LOS RIOS;1209;PALENQUE;120950;PALENQUE;CABECERA CANTONAL (*);6.25\n2022;2013;12;4;11;LOJA;1110;PUYANGO;111051;CIANO;PARROQUIA RURAL;6.25\n2022;2018;12;7;11;LOJA;1105;CHAGUARPAMBA;110550;CHAGUARPAMBA;CABECERA CANTONAL;6.25\n2022;2016;11;26;09;GUAYAS;0904;BALZAR;090450;BALZAR;CABECERA CANTONAL (*);6.25\n",
+  "sha256_archivo": "6780f22f1dc54ba1bca6630f3231359475527970876d32e76ac5bc6c6a4fd4c2"
+}

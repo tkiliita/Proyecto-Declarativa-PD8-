@@ -1,0 +1,57 @@
+[
+  {
+    "ruta": "prolog/cargar.pl",
+    "sha256_anterior": "d12ba818eb611e8f9d3a35cc6bebfbdec0199d7a08a9de20dbe01fd9535d8ef0",
+    "sha256_nuevo": "e8d7bd8fafaf4ed2f32862f706b000aa809d712ef805da84aed55b91dcee43e3"
+  },
+  {
+    "ruta": "prolog/reglas.pl",
+    "sha256_anterior": "60fffefea35e00b31f6ed4532544e6242ec15bdc997a42985b7fab38237e251d",
+    "sha256_nuevo": "3ac9c879358f9f5f37e524941e9d3ea03c88aeb063c14e7d8b916818263928da"
+  },
+  {
+    "ruta": "prolog/evaluacion_rondas.pl",
+    "sha256_anterior": "38a4f884ed3999c3704d6b461b45a092417b73026eac89221406cb769f3c4f07",
+    "sha256_nuevo": "7071f33ff5ecf34eb133df07f84c645a47b7fe171e270888315ebbc509acdc5f"
+  },
+  {
+    "ruta": "pruebas/casos.pl",
+    "sha256_anterior": "952ea0e2520eba109dd0aa4cdc88ef4e6bfffb8416e22a3c370bb079540440c5",
+    "sha256_nuevo": "57849e6b9b51557e18bbf818c4e7e51c91cf0e1ddc5680753be6a6b4b39d5182"
+  },
+  {
+    "ruta": "pruebas/generar_casos_prueba.py",
+    "sha256_anterior": "d3a8d1faf4a00f4d5e4e90fb131826a0ec6e826d0851b7791e6c3d0e1ef480e9",
+    "sha256_nuevo": "057094e792a90b4a7f8c0de9dfef0a2f58b2d3020d2a09c912091b9c91151d25"
+  },
+  {
+    "ruta": "pruebas/ejecutar_experimento.py",
+    "sha256_anterior": "87f67b8b78d39d28021ef113969e3c6b057a9d050a41d72d46d8b5b72e65a2c4",
+    "sha256_nuevo": "40d7fda2190f0f90d000ac1c6e714c36bf3e48e245985f109680fe2f85bba072"
+  },
+  {
+    "ruta": "pruebas/evaluar_experimento.py",
+    "sha256_anterior": "951b981bb6186638b28ce154e64d21d170456e3e2662c01251b41478dd442862",
+    "sha256_nuevo": "fdb9050e2cb0b49086ba7955f886d08e9f7baad5a7f07bed3be43fb08c0960b1"
+  },
+  {
+    "ruta": "datos/preparar_dependencias_refutadas.py",
+    "sha256_anterior": null,
+    "sha256_nuevo": "33c519a0c6a3b950602f6190cbb947ff8078147bbf2bea82c1874503fba8ca46"
+  },
+  {
+    "ruta": "prolog/dependencias_refutadas.pl",
+    "sha256_anterior": null,
+    "sha256_nuevo": "9aeb604a898ce7751d840103b11711e4f01b7699ca765c58617870d796a53e50"
+  },
+  {
+    "ruta": "para_el_grupo/PROTOCOLO_V2.md",
+    "sha256_anterior": null,
+    "sha256_nuevo": "43987d53e81dcbeb830ba8826f4f6505bf0628ec0aa02c1f2cb68064d03d65e1"
+  },
+  {
+    "ruta": "para_el_grupo/DIFERENCIAS_REGLAS_V2.diff",
+    "sha256_anterior": null,
+    "sha256_nuevo": "384bcbc91aa0d0bb4ee4070c0b0b80a7fef8b864369ea9cb84dbdb300e849eb7"
+  }
+]

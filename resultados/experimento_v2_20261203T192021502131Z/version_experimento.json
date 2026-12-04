@@ -1,0 +1,12 @@
+{
+  "version_reglas": "v2",
+  "ultima_ronda": 0,
+  "hash_reglas": {
+    "prolog/reglas.pl": "3ac9c879358f9f5f37e524941e9d3ea03c88aeb063c14e7d8b916818263928da",
+    "prolog/cargar.pl": "e8d7bd8fafaf4ed2f32862f706b000aa809d712ef805da84aed55b91dcee43e3",
+    "prolog/dependencias_refutadas.pl": "9aeb604a898ce7751d840103b11711e4f01b7699ca765c58617870d796a53e50"
+  },
+  "hash_respuestas": {
+    "ia/respuestas/ronda0/dataset_ec.pl": "b80cc5d9dd8ad070d8046f7a8e991a379012bce7a059632e108b980cc5f0beba"
+  }
+}

@@ -1,0 +1,3 @@
+ronda,archivo,archivo_original,archivo_prompt,modelo,version,fecha,n_contradicciones_antes,n_contradicciones_despues,observaciones
+0,ronda0/dataset_ec.pl,,,Claude Sonnet 5.5,Medium (reportado por el grupo),2026-12-03,,2,Copia de hechos vigentes comunicados; respuesta original y prompt de ronda pendientes de copiar desde el proyecto local.
+1,ronda1/dataset_ec.pl,,,Claude Sonnet 5.5,Medium (reportado por el grupo),2026-12-03,2,0,Copia de hechos vigentes comunicados; respuesta original y prompt de ronda pendientes de copiar desde el proyecto local.
