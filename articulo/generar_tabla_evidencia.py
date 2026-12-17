@@ -24,18 +24,24 @@ def ref(file, start, end=None):
     return r"\texttt{" + tex(file).replace("/",r"/\allowbreak ") + "}" + r":\allowbreak " + span
 r="prolog/reglas.pl"
 a_pl="prolog/aprendizaje.pl"
+guion="demo/GUION_FINAL.md"
 rows=[
- ("Recursividad", "ruta/5; explicar_todas/2", ref(r,"ruta(D, A, Meta, _,","ruta(D, B, Meta, [B|Vis], R).")+r"; "+ref(r,"explicar_todas([],","explicar_todas(Cs, Ts)."),"Recorre aristas y transforma listas."),
- ("Aprendizaje", "desc/2; historial/4; reemplazar/3", ref(a_pl,":- persistent","db_attach(Archivo, []).")+r";\newline "+ref(a_pl,"aplicar_correccion(D, Ronda, Retirar, Agregar) :-","assert_historial(D, Ronda, agregado, H) )).")+r";\newline "+ref(a_pl,"reemplazar(D, Ronda, Archivo) :-","aplicar_correccion(D, Ronda, Retirar, Agregar)."),"Actualiza y conserva los hechos y el historial."),
- ("Unificación", "contradiccion/2", ref(r,"contradiccion(D, jerarquia_no_funcional","dependencia_refutada(D, H, P)."),"Enlaza la arista y la DF refutada."),
- ("Backtracking", "ruta/5", ref(r,"ruta(D, A, Meta, _,","ruta(D, B, Meta, [B|Vis], R)."),"Explora aristas alternativas."),
- ("Negación por fallo", "ruta/5; contradiccion/2", ref(r,r"\+ memberchk(B, Vis)")+r";\newline "+ref(r,r"\+ columna_dataset(D, C)."),"Evita nodos repetidos y detecta columnas ausentes."),
- ("Segundo orden", "contradicciones/2", ref(r,"contradicciones(D, Lista) :-","sort(L0, Lista)."),"Reúne y depura soluciones."),
- ("Consultas multidireccionales", "desc/2", ref("demo/consultas_video.pl","% ?- desc(dataset_ec_practica,rol(area_ha,Rol)).","% ?- desc(dataset_ec_practica,rol(Columna,medida))."),"Consulta por columna o rol.")
+ ("Recursividad","explicar_todas/2",ref(r,"explicar_todas([],","explicar_todas(Cs, Ts)."),"Explica cada alerta de la lista.","1:46","2:07"),
+ ("Aprendizaje persistente","historial/4",ref(a_pl,":- persistent","db_attach(Archivo, []).")+r"\newline "+ref(a_pl,"aplicar_correccion(D, Ronda, Retirar, Agregar) :-","assert_historial(D, Ronda, agregado, H) ))."),"Registra cambios y los recupera al reiniciar.","2:26","3:11"),
+ ("Recursividad","ruta/5",ref(r,"ruta(D, A, Meta, _,","ruta(D, B, Meta, [B|Vis], R)."),"Recorre la jerarquía geográfica.","3:12","3:23"),
+ ("Negación por fallo",r"\+",ref(r,r"\+ memberchk(B, Vis)"),"Evita volver a un nodo ya visitado.","3:23","3:31"),
+ ("Backtracking","desc/2",ref(guion,"desc(dataset_ec,rol(C,dimension))."),"Enumera las siete dimensiones.","3:31","3:45"),
+ ("Unificación","desc/2",ref(guion,"desc(dataset_ec,rol(area_ha,R))."),"Obtiene el rol de area_ha.","3:47","3:55"),
+ ("Consultas multidireccionales","desc/2",ref(guion,"desc(dataset_ec,rol(area_ha,R)).","desc(dataset_ec,rol(C,medida))."),"Busca la columna por su rol.","3:55","4:01"),
+ ("Segundo orden","findall/3",ref(r,"contradicciones(D, Lista) :-","sort(L0, Lista)."),"Reúne las alertas de la ronda 0.","4:03","4:11")
 ]
-lines=[r"\begin{tabular}{@{}p{3.03cm}p{3.34cm}p{3.05cm}p{2.13cm}@{}}",r"\hline",r"Característica y predicado & Archivo:línea & Uso en PD8 & Minuto en el video \\",r"\hline"]
-for feature,pred,location,use in rows:
-    lines.append(tex(feature)+r"\newline\texttt{"+tex(pred).replace("; ",r";\allowbreak ")+"} & "+location+" & "+tex(use)+r" & {\scriptsize [COMPLETAR]} \\")
+lines=[r"\begin{tabular}{@{}p{3.2cm}p{3.3cm}p{3.27cm}p{1.74cm}@{}}",r"\hline",r"Característica & Archivo y líneas & Uso en PD8 & Tiempo \\",r"\hline"]
+for feature,pred,location,use,start,end in rows:
+    m,s=map(int,start.split(":"))
+    link=r"\href{https://youtu.be/VrP56GQXrfM?t="+str(60*m+s)+"}{"+start+"--"+end+"}"
+    label=r"$\backslash$+" if pred==r"\+" else tex(pred)
+    cells=[tex(feature)+r"\newline\texttt{"+label+"}",location,tex(use)]
+    lines.append(" & ".join([r"\raggedright "+cell for cell in cells]+[link])+r" \\[2pt]")
 lines += [r"\hline",r"\end{tabular}"]
 a.salida.write_text("\n".join(lines)+"\n",encoding="utf-8")
 print(a.salida)

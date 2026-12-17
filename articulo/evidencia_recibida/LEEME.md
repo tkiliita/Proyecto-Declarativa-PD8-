@@ -1,6 +1,6 @@
 # Transcripciones de resultados comunicados por Matthew
 
-No son nuevos resultados ni sustituyen los CSV originales. Los valores de estos dos CSV se copiaron del texto de PowerShell proporcionado por el integrante. El grupo debe comprobarlos con sus archivos locales y mantener estos últimos en `resultados/`.
+No son nuevos resultados ni sustituyen los CSV originales. Los valores de estos dos CSV se copiaron del texto de PowerShell proporcionado por el integrante. Se cotejaron las métricas durante la [reproducción](../../ENTREGA_Y_VERIFICACION.md). Las rutas con fecha identifican las ejecuciones históricas del grupo.
 
 - V1: `resultados/experimento_20261203T185500005373Z`, 22/22 pruebas, 16 hechos, 0 alertas.
 - V2: `resultados/experimento_v2_20261203T193310826642Z`, 24/24 pruebas, ronda 0 con 16 hechos/2 alertas y ronda 1 con 14 hechos/0 alertas.

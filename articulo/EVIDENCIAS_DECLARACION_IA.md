@@ -34,15 +34,18 @@ Prompts literales o extractos representativos aportados por Matthew y su relaci�
 
 **Alcance real:** estas interacciones sirvieron para generar parte del código y del manuscrito. No se presenta ese trabajo como desarrollo exclusivamente manual. Según la rúbrica suministrada, el curso limita la IA a apoyo formativo; por ello corresponde a los integrantes verificar, reelaborar autónomamente lo necesario y consultar al docente sobre la admisibilidad de dicho alcance.
 
-## 3. Evidencia primaria adicional necesaria en el paquete final
-- `ia/respuestas/ronda0/dataset_ec_original.txt` y `ia/respuestas/ronda1/dataset_ec_original.txt` o equivalentes sin modificar.
-- Los prompts originales guardados y `ia/respuestas/registro.csv` completos (modelo/versión visible, fecha y observaciones).
-- `resultados/experimento_v2_20261203T193310826642Z/ronda1.json` y manifiesto de hashes, o el resultado real que exista en el proyecto local.
-- `resultados/casos_prueba_v2.csv`, `resultados/metricas_por_ronda_v2.csv` y auditoría del Excel.
-- La revisión final de los tres autores y la confirmación de permisos del profesor.
+## 3. Evidencias recuperadas del repositorio
 
-## 4. Enlaces comunicados por el grupo
-- Repositorio: https://github.com/tkiliita/Proyecto-Declarativa-PD8-
-- Video: https://youtu.be/efH-8an8xvw
+El [registro de rondas](../ia/respuestas/registro.csv) enlaza los archivos recuperados del commit `0c57045` con las copias de hechos usadas por Prolog. Los [JSON de la ejecución de V2](../resultados/historico_v2/) contienen las dos listas de hechos y los cambios. La [verificación del paquete](../ENTREGA_Y_VERIFICACION.md) explica el cotejo. Los archivos disponibles permiten comprobar la consistencia de los hechos. El texto exacto que recibió Claude y la versión del modelo requieren el historial original.
 
-Estos enlaces se añadieron al manuscrito. No fue posible comprobar automáticamente su acceso público, contenido ni los minutajes del video desde este entorno. El grupo debe abrirlos en una ventana de incógnito antes de la entrega.
+## 4. Enlaces y revisiones posteriores
+
+[Repositorio del grupo](https://github.com/tkiliita/Proyecto-Declarativa-PD8-) · [Video en YouTube](https://youtu.be/VrP56GQXrfM)
+
+El 16/12/2026 el grupo documentó el uso de ChatGPT para revisar la rúbrica, ampliar la explicación declarativa del artículo y proponer un guion de defensa.
+
+En la preparación para GitHub se utilizó Codex (OpenAI). El pedido incluyó el fragmento «esto es basicamente lo que estoy haciendo porfa revisa todo y me das que tengo que subir a github preferiblemente como si lo estuviera subiendo de nuevo desde 0» y el mensaje «ESTE ES EL VIDEO» con el MP4.
+
+Codex cotejó los archivos y los tiempos del video, reprodujo las pruebas y métricas, recuperó evidencias del repositorio y editó el manuscrito, la tabla, su generador y la documentación. El trabajo conservó el código de la aplicación, el motor Prolog, las etiquetas y los datos. No se generaron respuestas experimentales adicionales.
+
+Los tres integrantes deben verificar la declaración, completar otros usos reales y comprobar la admisibilidad de la asistencia según las condiciones del curso. La revisión técnica no certifica la autoría ni reemplaza esa comprobación.

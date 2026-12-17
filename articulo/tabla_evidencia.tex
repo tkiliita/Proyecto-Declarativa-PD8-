@@ -1,13 +1,14 @@
-\begin{tabular}{@{}p{3.03cm}p{3.34cm}p{3.05cm}p{2.13cm}@{}}
+\begin{tabular}{@{}p{3.2cm}p{3.3cm}p{3.27cm}p{1.74cm}@{}}
 \hline
-Característica y predicado & Archivo:línea & Uso en PD8 & Minuto en el video \\
+Característica & Archivo y líneas & Uso en PD8 & Tiempo \\
 \hline
-Recursividad\newline\texttt{ruta/5;\allowbreak explicar\_todas/2} & \texttt{reglas.pl}:\allowbreak 10--16; \texttt{reglas.pl}:\allowbreak 79--82 & Recorre aristas y transforma listas. & {\scriptsize [COMPLETAR]} \\
-Aprendizaje\newline\texttt{desc/2;\allowbreak historial/4;\allowbreak reemplazar/3} & \texttt{aprendizaje.pl}:\allowbreak 8--14;\newline \texttt{aprendizaje.pl}:\allowbreak 18--27;\newline \texttt{aprendizaje.pl}:\allowbreak 57--64 & Actualiza y conserva los hechos y el historial. & {\scriptsize [COMPLETAR]} \\
-Unificación\newline\texttt{contradiccion/2} & \texttt{reglas.pl}:\allowbreak 53--55 & Enlaza la arista y la DF refutada. & {\scriptsize [COMPLETAR]} \\
-Backtracking\newline\texttt{ruta/5} & \texttt{reglas.pl}:\allowbreak 10--16 & Explora aristas alternativas. & {\scriptsize [COMPLETAR]} \\
-Negación por fallo\newline\texttt{ruta/5;\allowbreak contradiccion/2} & \texttt{reglas.pl}:\allowbreak 15;\newline \texttt{reglas.pl}:\allowbreak 49 & Evita nodos repetidos y detecta columnas ausentes. & {\scriptsize [COMPLETAR]} \\
-Segundo orden\newline\texttt{contradicciones/2} & \texttt{reglas.pl}:\allowbreak 57--59 & Reúne y depura soluciones. & {\scriptsize [COMPLETAR]} \\
-Consultas multidireccionales\newline\texttt{desc/2} & \texttt{consultas\_video.pl}:\allowbreak 14--15 & Consulta por columna o rol. & {\scriptsize [COMPLETAR]} \\
+\raggedright Recursividad\newline\texttt{explicar\_todas/2} & \raggedright \texttt{reglas.pl}:\allowbreak 79--82 & \raggedright Explica cada alerta de la lista. & \href{https://youtu.be/VrP56GQXrfM?t=106}{1:46--2:07} \\[2pt]
+\raggedright Aprendizaje persistente\newline\texttt{historial/4} & \raggedright \texttt{aprendizaje.pl}:\allowbreak 8--14\newline \texttt{aprendizaje.pl}:\allowbreak 18--27 & \raggedright Registra cambios y los recupera al reiniciar. & \href{https://youtu.be/VrP56GQXrfM?t=146}{2:26--3:11} \\[2pt]
+\raggedright Recursividad\newline\texttt{ruta/5} & \raggedright \texttt{reglas.pl}:\allowbreak 10--16 & \raggedright Recorre la jerarquía geográfica. & \href{https://youtu.be/VrP56GQXrfM?t=192}{3:12--3:23} \\[2pt]
+\raggedright Negación por fallo\newline\texttt{$\backslash$+} & \raggedright \texttt{reglas.pl}:\allowbreak 15 & \raggedright Evita volver a un nodo ya visitado. & \href{https://youtu.be/VrP56GQXrfM?t=203}{3:23--3:31} \\[2pt]
+\raggedright Backtracking\newline\texttt{desc/2} & \raggedright \texttt{GUION\_FINAL.md}:\allowbreak 39 & \raggedright Enumera las siete dimensiones. & \href{https://youtu.be/VrP56GQXrfM?t=211}{3:31--3:45} \\[2pt]
+\raggedright Unificación\newline\texttt{desc/2} & \raggedright \texttt{GUION\_FINAL.md}:\allowbreak 40 & \raggedright Obtiene el rol de area\_ha. & \href{https://youtu.be/VrP56GQXrfM?t=227}{3:47--3:55} \\[2pt]
+\raggedright Consultas multidireccionales\newline\texttt{desc/2} & \raggedright \texttt{GUION\_FINAL.md}:\allowbreak 40--41 & \raggedright Busca la columna por su rol. & \href{https://youtu.be/VrP56GQXrfM?t=235}{3:55--4:01} \\[2pt]
+\raggedright Segundo orden\newline\texttt{findall/3} & \raggedright \texttt{reglas.pl}:\allowbreak 57--59 & \raggedright Reúne las alertas de la ronda 0. & \href{https://youtu.be/VrP56GQXrfM?t=243}{4:03--4:11} \\[2pt]
 \hline
 \end{tabular}

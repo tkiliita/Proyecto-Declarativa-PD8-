@@ -1,7 +1,5 @@
-# Evidencia del anexo de IA
+# Archivos de respaldo del anexo
 
-- Gemini: prompt y respuesta comunicados íntegramente por Ariel Serrano (3 de diciembre de 2026). El texto se conserva tal como fue aportado, sin los metadatos de WhatsApp. El grupo decidió buscar en Datos Abiertos Ecuador usando palabras clave como "divisiones politicas".
-- Claude: el archivo de prompt ronda 0 procede del ZIP del proyecto; los dos archivos .pl son copias de hechos VIGENTES comunicados por Matthew, no respuestas originales de Claude. El mensaje de corrección se ha reconstruido del predicado prompt_correccion/2; no se presenta como transcripción original. El registro CSV también se copió sin cambios del proyecto. Reemplazar o complementar con los originales de Claude.
-- ChatGPT: selección de mensajes literales disponibles (no exhaustiva). Ver la descripción del apoyo generado y decisiones humanas en el anexo y EVIDENCIAS_DECLARACION_IA.md.
-
-Completar con cualquier uso adicional y revisar los tres integrantes.
+- Gemini. Se conservan el mensaje y la salida aportados por Ariel Serrano, sin los metadatos de WhatsApp.
+- Claude. Las copias `.pl` contienen los hechos usados en el experimento. Los textos recuperados están en [ronda 0](../../ia/respuestas/ronda0/dataset_ec_original.txt) y [ronda 1](../../ia/respuestas/ronda1/dataset_ec_original.txt). El mensaje de corrección se reconstruyó a partir de las reglas. Ambos mensajes coinciden con los archivos recuperados de GitHub al quitar espacios y saltos exteriores. Las rutas de `claude_registro.csv` son relativas a `ia/respuestas/`.
+- ChatGPT y Codex. Se conservan los mensajes seleccionados por el grupo. El [registro de intervenciones](../EVIDENCIAS_DECLARACION_IA.md) describe la revisión posterior.

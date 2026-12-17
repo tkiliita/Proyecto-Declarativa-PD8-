@@ -1,35 +1,36 @@
-# PD8 — Paquete de reproducción
+# PD8 · Validación de descripciones de datos con Prolog
+
 **Universidad del Azuay · Programación Declarativa**  
-**Autores:** Matthew Feijoo · Ariel Serrano · Abby Román  
-**Tema:** corrección de descripciones de datasets generadas por IA mediante reglas Prolog.
+Matthew Feijoo · Ariel Serrano · Abby Román
+
+[Artículo PDF](articulo/articulo.pdf) · [LaTeX](articulo/articulo.tex) · [Video de 4:45](https://youtu.be/VrP56GQXrfM) · [Ocho evidencias del video](demo/MINUTAJES_VIDEO_FINAL.md) · [Pruebas y verificación](ENTREGA_Y_VERIFICACION.md)
 
 ## 1. Objetivo
-SWI-Prolog representa roles de columnas y relaciones de pertenencia, detecta contradicciones, genera mensajes de corrección y conserva un historial persistente. Python/Tkinter actúa como interfaz; el motor lógico y las métricas están en Prolog. El paquete permite repetir el experimento del artículo con los conjuntos de hechos archivados, sin acceder a servicios externos de IA.
 
-- Repositorio: https://github.com/tkiliita/Proyecto-Declarativa-PD8-
-- Video: https://youtu.be/efH-8an8xvw
+¿Cómo detectar una relación equivocada en una descripción generada por IA? Un mismo número de día aparece en varios meses. Por eso el día por sí solo no determina el mes. PD8 encuentra este tipo de contradicción en un conjunto de 75.376 registros sobre incendios forestales en Ecuador.
 
-## 2. Software y versiones
-| Software | Versión |
+SWI-Prolog valida roles y jerarquías, explica las alertas y conserva la descripción y su historial. Python y Tkinter proporcionan la interfaz. Las rondas archivadas permiten repetir el experimento sin credenciales ni llamadas a servicios de IA.
+
+**Resultado de V2** · Tras retirar dos relaciones temporales, las alertas bajan de 2 a 0 y F1 sube de 86,67 % a 92,86 %. Se iguala la línea base. El rol de `anio_report` sigue sin coincidir con la referencia.
+
+## 2. Instalación y ejecución
+
+Instala [Python](https://www.python.org/downloads/) con Tkinter y [SWI-Prolog](https://www.swi-prolog.org/Download.html). Añade ambos al PATH. Abre la carpeta que contiene `app.py` en una terminal.
+
+```bash
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Para repetir las pruebas y comparar las métricas, ejecuta `python reproducir.py`. En Windows puedes sustituir `python` por `py -3`. En Linux suele usarse `python3` con el paquete `python3-tk`.
+
+| Entorno de la revisión | Versión |
 |---|---|
-| SWI-Prolog | 10.1.13 (Windows, 64 bits, observado en el equipo del grupo) |
-| Python | 3.12.16 en el entorno de revisión de la preparación del Excel; compatible con Python 3.10+ con Tkinter |
-| openpyxl | 3.1.5 |
-| matplotlib | 3.10.8 |
-| Tk | 9.0 en entorno de revisión; Tkinter incluido con Python en Windows |
-| Claude | Sonnet 5.5, configuración Medium (identificación comunicada por el grupo, 03/12/2026) |
-| Gemini / ChatGPT | Versiones exactas no confirmadas; véase anexo de IA |
-| LaTeX | pdfLaTeX y clase Springer LNCS incluida (solo para compilar el artículo) |
+| SWI-Prolog | 9.2.9 |
+| Python y Tk | 3.12.14 y 9.0 |
+| openpyxl y matplotlib | 3.1.5 y 3.10.8 |
 
-Las versiones de Python y librerías presentes durante las ejecuciones originales del grupo no fueron registradas; aquí se fijan versiones del entorno de revisión, no se les atribuyen retrospectivamente. Véase VERSIONES.md.
-
-Instalar [Python](https://www.python.org/downloads/) con Tkinter y [SWI-Prolog](https://www.swi-prolog.org/Download.html), preferentemente agregar ambos al PATH. La interfaz también localiza SWI-Prolog en su carpeta habitual de Windows si no está en PATH.
-
-Descomprimir el ZIP, abrir una terminal en la carpeta que contiene README.md y ejecutar:
-
-    python -m pip install -r requirements.txt
-
-Si en Windows el comando python no funciona, usar py -3 en lugar de python. En Linux sustituir por python3 e instalar Tkinter si no está presente.
+[Versiones y procedencia](VERSIONES.md) · [Cómo compilar el artículo](articulo/LEEME_compilar.md)
 
 ## 3. Datos originales y procedencia
 
@@ -45,7 +46,7 @@ SHA-256:
 Fuente: Ministerio del Ambiente, Agua y Transición Ecológica (MAATE), dataset de superficie de cobertura vegetal afectada por incendios forestales, portal Datos Abiertos Ecuador:
 https://www.datosabiertos.gob.ec/dataset/superficie-de-cobertura-vegetal-afectada-por-incendios-forestales/resource/e2db8cda-8661-4fa1-9f7c-b52e8ef35579
 
-El Excel está dentro del ZIP: no es necesaria una descarga externa del dataset. Si el campus impone un límite inferior al tamaño del ZIP, se tendrá que alojar el archivo en Drive/OneDrive y actualizar su enlace. Atribución y licencia publicadas se documentan en datos/fuentes.md. Se usa el XLSX recibido; no se afirma identidad byte a byte con el CSV del portal.
+El Excel está incluido en el repositorio. Consulta [la procedencia y la licencia](datos/fuentes.md) para conocer las limitaciones de la conversión del CSV a XLSX.
 
 ## 4. Reproducción automática del experimento
 Desde la raíz del ZIP descomprimido, una vez instalados los requisitos:
@@ -122,7 +123,7 @@ Dentro de SWI-Prolog:
     desc(dataset_ec,rol(area_ha,Rol)).
     halt.
 
-Las consultas adicionales y la traza están en demo/consultas_video.pl. Los fixtures de demo/ representan práctica y pruebas, no salidas experimentales de Claude.
+El [guion de la demostración](demo/GUION_FINAL.md) usa las rondas del artículo. El [ejemplo de práctica](demo/consultas_video.pl) usa datos simulados con otro identificador.
 
 ## 6. Contenido
 
@@ -136,11 +137,13 @@ Las consultas adicionales y la traza están en demo/consultas_video.pl. Los fixt
 | pruebas/ | Etiquetas aprobadas, pruebas y evaluación |
 | demo/ | Consultas de evidencia y ejemplos de práctica |
 | resultados/ | Auditoría y métricas previas, figuras reportadas, destino de reproducciones |
-| articulo/ | Fuente LNCS, figuras, anexo de IA y evidencias textuales; compilar según LEEME_compilar.md |
+| articulo/ | Artículo PDF, fuente LNCS, figuras, anexo de IA y evidencias textuales |
 | conocimiento/ | Ubicación de la base persistente; comienza vacía |
 | reproducir.py | Ejecutor y cotejo de ambas versiones |
 | requirements.txt, VERSIONES.md | Dependencias y versiones |
-| VERIFICACION_PAQUETE.md | Controles realizados sobre este paquete |
+| ENTREGA_Y_VERIFICACION.md | Controles realizados sobre este paquete |
 
 ## 7. Alcance de la reproducción y trazabilidad
-Las rondas incluidas son copias de los **hechos vigentes comunicados por los integrantes**, no transcripciones originales de las respuestas de Claude. El prompt inicial disponible se copió desde el archivo de entrada; el mensaje de corrección está identificado como reconstrucción del código y las dos alertas. Se pueden reproducir los resultados deterministas con esos mismos conjuntos de hechos, pero una nueva conversación con una IA podría generar otra descripción. Para realizar nuevas rondas consultar ia/PROTOCOLO.md; nunca sustituir respuestas faltantes con datos inventados. Los registros de Gemini, Claude y ChatGPT y su procedencia figuran en articulo/evidencia_ia/ y en el anexo. Se mantienen las advertencias de autoría y alcance del uso de IA del artículo. 
+Cada ronda conserva los hechos usados por Prolog y el texto recuperado del [repositorio del grupo](https://github.com/tkiliita/Proyecto-Declarativa-PD8-). Los dos formatos contienen los mismos hechos una vez normalizados el orden y los espacios. El [registro de rondas](ia/respuestas/registro.csv) documenta la procedencia. La conversación original y el identificador del modelo siguen sin verificación independiente.
+
+Para nuevas rondas consulta el [protocolo experimental](ia/PROTOCOLO.md). El [registro de uso de IA](articulo/EVIDENCIAS_DECLARACION_IA.md) complementa el anexo del artículo.
